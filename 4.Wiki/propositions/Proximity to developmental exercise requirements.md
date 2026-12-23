@@ -1,0 +1,30 @@
+---
+id: P-11105
+schema_version: 4
+type: proposition
+title: Proximity to developmental exercise requirements
+aliases:
+- P-11105
+kind: thesis
+status_kind: sharpened
+constituted_by: []
+plausibility: unassessed
+sources:
+- '[[Sharadin 2026 - Cognitive enfeeblement by design]]'
+- '[[Clowes, Smart, and Heersmink 2024 - The Ethics of the Extended Mind]]'
+---
+# Proximity to developmental exercise requirements (`P-11105`)
+
+## Formulation
+
+Many children are close to the minimum level of regulatory exercise required for normal development.
+
+## Usage in Literature
+
+This claim is a premise of [[Developmental argument against extreme cognitive assistance for children]] ([[Sharadin 2026 - Cognitive enfeeblement by design]], PDF pp. 15–16). Sharadin combines a developmental prediction about regulatory exercise with a moral claim about unjustified interference with autonomy-enabling capacities. ([[Sharadin 2026 - Cognitive enfeeblement by design]])
+
+### Participating Arguments
+
+- [[Developmental argument against extreme cognitive assistance for children]] (`ARG-1724`, asserted)
+
+## Assessment
