@@ -5,7 +5,8 @@ authors:
 year: '2026'
 type: summary
 publisher: 'Porras, S. (2026, July). The Third Space Framework: A theoretical model of human–AI relational cognition [Preprint].'
-source_pdf: '[[2.Raw/papers/Porras-2026-The Third Space Framework-Human AI Relational Cognition-preprint.docx]]'
+source_url: 'https://philpapers.org/rec/PORTTS-3'
+source_pdf: 'Omitted (not CC-licensed) — see https://philpapers.org/rec/PORTTS-3'
 source_word_count: 7107 (whitespace tokens in converted source body, including abstract and references; heading lines and locator comments excluded)
 main_summary_word_count: 970
 summary_ratio: 0.136485
@@ -32,13 +33,13 @@ related_others: []
 related_propositions:
   - '[[4.Wiki/propositions/Extended mind thesis]]'
   - '[[4.Wiki/propositions/Human–AI relational cognition can outlast coupling in its effects]]'
-converted_markdown: '[[3.Raw ingested/papers/Porras-2026-The Third Space Framework-Human AI Relational Cognition-preprint]]'
+converted_markdown: 'Omitted (not CC-licensed) — see https://philpapers.org/rec/PORTTS-3'
 related_schools: []
 schema_version: 4
 ---
 # Porras 2026 - The Third Space Framework
 
-**Raw source:** [[2.Raw/papers/Porras-2026-The Third Space Framework-Human AI Relational Cognition-preprint.docx|DOCX]] · **Converted Markdown:** [[3.Raw ingested/papers/Porras-2026-The Third Space Framework-Human AI Relational Cognition-preprint|Converted Markdown]]
+**Publisher / Official Page:** [PhilPapers — PORTTS-3](https://philpapers.org/rec/PORTTS-3) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 

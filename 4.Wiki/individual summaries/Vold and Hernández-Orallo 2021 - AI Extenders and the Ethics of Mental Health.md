@@ -6,8 +6,9 @@ authors:
 year: "2021"
 type: summary
 publisher: "Vold, K., & Hernández-Orallo, J. (2021). AI Extenders and the Ethics of Mental Health. In F. Jotterand & M. Ienca (Eds.), Artificial Intelligence in Brain and Mental Health: Philosophical, Ethical & Policy Issues (pp. 177-202). Springer Nature Switzerland AG. https://doi.org/10.1007/978-3-030-74188-4_12"
-source_pdf: "[[2.Raw/papers/Vold-Hernandez-Orallo-2021-AI Extenders and the Ethics of Mental Health-Advances in Neuroethics chapter.pdf]]"
-converted_markdown: "[[3.Raw ingested/papers/Vold-Hernandez-Orallo-2021-AI Extenders and the Ethics of Mental Health-Advances in Neuroethics chapter]]"
+source_url: 'https://doi.org/10.1007/978-3-030-74188-4_12'
+source_pdf: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/978-3-030-74188-4_12'
+converted_markdown: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/978-3-030-74188-4_12'
 source_word_count: "13,079 words in the converted Markdown, including headings and references"
 main_summary_word_count: "1284"
 summary_ratio: "0.0982"
@@ -57,7 +58,7 @@ related_others:
 ---
 # Vold and Hernández-Orallo 2021 - AI Extenders and the Ethics of Mental Health
 
-**Raw source:** [[2.Raw/papers/Vold-Hernandez-Orallo-2021-AI Extenders and the Ethics of Mental Health-Advances in Neuroethics chapter.pdf|PDF]] · **Converted Markdown:** [[3.Raw ingested/papers/Vold-Hernandez-Orallo-2021-AI Extenders and the Ethics of Mental Health-Advances in Neuroethics chapter|Converted Markdown]]
+**Publisher / Official Page:** [Springer — Advances in Neuroethics (DOI: 10.1007/978-3-030-74188-4_12)](https://doi.org/10.1007/978-3-030-74188-4_12) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 

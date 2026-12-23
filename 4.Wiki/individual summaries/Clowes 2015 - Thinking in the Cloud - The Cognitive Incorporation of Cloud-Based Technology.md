@@ -5,8 +5,9 @@ authors:
 year: '2015'
 type: summary
 publisher: 'Clowes, R. W. (2015). Thinking in the cloud: The cognitive incorporation of cloud-based technology. Philosophy & Technology, 28, 261-296. https://doi.org/10.1007/s13347-014-0153-z'
-source_pdf: '[[2.Raw/papers/Clowes-2014-Thinking in the Cloud The Cognitive Incorporation of Cloud-Based Technology-Philosophy & Technology.pdf]]'
-converted_markdown: '[[3.Raw ingested/papers/Clowes-2014-Thinking in the Cloud The Cognitive Incorporation of Cloud-Based Technology-Philosophy & Technology]]'
+source_url: 'https://doi.org/10.1007/s13347-014-0153-z'
+source_pdf: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/s13347-014-0153-z'
+converted_markdown: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/s13347-014-0153-z'
 source_word_count: 21,209 (exact count of the converted Markdown body, including notes and references)
 main_summary_word_count: 2085
 summary_ratio: 0.0983
@@ -70,7 +71,7 @@ related_others:
 ---
 # Clowes 2015 - Thinking in the Cloud: The Cognitive Incorporation of Cloud-Based Technology
 
-**Raw source:** [[2.Raw/papers/Clowes-2014-Thinking in the Cloud The Cognitive Incorporation of Cloud-Based Technology-Philosophy & Technology.pdf|PDF]] · **Converted Markdown:** [[3.Raw ingested/papers/Clowes-2014-Thinking in the Cloud The Cognitive Incorporation of Cloud-Based Technology-Philosophy & Technology|Converted Markdown]]
+**Publisher / Official Page:** [Springer — Philosophy & Technology (DOI: 10.1007/s13347-014-0153-z)](https://doi.org/10.1007/s13347-014-0153-z) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 

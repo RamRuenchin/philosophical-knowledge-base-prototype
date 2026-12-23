@@ -5,8 +5,9 @@ authors:
 year: "2022"
 type: summary
 publisher: "Madary, M. (2022). Engineering the minds of the future: An intergenerational approach to cognitive technology. Axiomathes, 32, 1281–1295. https://doi.org/10.1007/s10516-021-09580-5"
-source_pdf: "[[2.Raw/papers/Madary-2022-Engineering the Minds of the Future An Intergenerational Approach to Cognitive Technology-Axiomathes.pdf]]"
-converted_markdown: "[[3.Raw ingested/papers/Madary-2022-Engineering the Minds of the Future An Intergenerational Approach to Cognitive Technology-Axiomathes]]"
+source_url: 'https://doi.org/10.1007/s10516-021-09580-5'
+source_pdf: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/s10516-021-09580-5'
+converted_markdown: 'Omitted (not CC-licensed) — see https://doi.org/10.1007/s10516-021-09580-5'
 source_word_count: "7291 (exact count of converted Markdown body words, excluding YAML, Markdown syntax, and locator markers)"
 main_summary_word_count: "823"
 summary_ratio: "0.1129"
@@ -50,7 +51,7 @@ related_others: []
 
 # Madary 2022 - Engineering the Minds of the Future
 
-**Raw source:** [[2.Raw/papers/Madary-2022-Engineering the Minds of the Future An Intergenerational Approach to Cognitive Technology-Axiomathes.pdf|PDF]] · **Converted Markdown:** [[3.Raw ingested/papers/Madary-2022-Engineering the Minds of the Future An Intergenerational Approach to Cognitive Technology-Axiomathes|Converted Markdown]]
+**Publisher / Official Page:** [Springer — Axiomathes (DOI: 10.1007/s10516-021-09580-5)](https://doi.org/10.1007/s10516-021-09580-5) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 

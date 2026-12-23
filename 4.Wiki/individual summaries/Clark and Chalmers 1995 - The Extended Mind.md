@@ -7,8 +7,9 @@ authors:
 year: '1995'
 type: preprint
 publisher: Clark, A., & Chalmers, D. (1995, March 23). The Extended Mind [Preprint]. Department of Philosophy, Washington University.
-source_pdf: '[[2.Raw/papers/Clark-Chalmers-1995-The Extended Mind-Preprint.pdf]]'
-converted_markdown: '[[3.Raw ingested/papers/Clark-Chalmers-1995-The Extended Mind-Preprint]]'
+source_url: 'https://doi.org/10.1093/analys/58.1.7'
+source_pdf: 'Omitted (not CC-licensed) — see https://doi.org/10.1093/analys/58.1.7'
+converted_markdown: 'Omitted (not CC-licensed) — see https://doi.org/10.1093/analys/58.1.7'
 source_word_count: 7,858 words (whitespace-token count of the converted Markdown, including manuscript annotations and references)
 main_summary_word_count: '859'
 summary_ratio: '0.1093'
@@ -146,7 +147,7 @@ related_others:
 ---
 # Clark and Chalmers 1995 - The Extended Mind
 
-**Raw source:** [[2.Raw/papers/Clark-Chalmers-1995-The Extended Mind-Preprint.pdf|PDF]] · **Converted Markdown:** [[3.Raw ingested/papers/Clark-Chalmers-1995-The Extended Mind-Preprint|Converted Markdown]]
+**Publisher / Official Page:** [Oxford University Press — Analysis 58(1), 7–19 (DOI: 10.1093/analys/58.1.7)](https://doi.org/10.1093/analys/58.1.7) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 

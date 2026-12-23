@@ -59,7 +59,7 @@ In the full knowledge base, new literature enters through a strict, staged updat
 - **Topic:** [[4.Wiki/topics/Can AI extend cognition without extracting agency|Can AI extend cognition without extracting agency (`T-10`)]]
 - **What's inside this mini vault:**
   - **1 Topic (`T-10`)** + 2D hybrid layered dialectical web PNG (`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`)
-  - **7 Open-Access Raw Sources** (`2.Raw/papers/`) → **7 Converted Markdowns** (`3.Raw ingested/papers/`) → **10 Individual Summaries** (`4.Wiki/individual summaries/`)
+  - **4 CC BY 4.0 Open-Access Raw Sources** (`2.Raw/papers/`) → **4 Converted Markdowns** (`3.Raw ingested/papers/`) → **10 Individual Summaries** (`4.Wiki/individual summaries/`, with publisher/archive links replacing raw & converted files for the 6 non-CC-licensed works)
   - **9 Concepts (`C-NN`)**, including contested concept [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] with **5 competing sharpening definitions (`D-71`–`D-75`)**
   - **47 Propositions & Definitions (`P-NN` / `D-NN`)** in `CSOML-S5`
   - **6 Cross-Source Arguments (`ARG-NN`)** (`ARG-62`–`ARG-66`, `ARG-1724`) with `inconsistent_literals` + `CSOML-S5` proofs
@@ -92,22 +92,24 @@ In the full knowledge base, new literature enters through a strict, staged updat
 4. Inspect [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] to see a complete `CSOML-S5` formal argument with `inconsistent_literals` and premise-rejection replies.
 5. Press `Ctrl+G` (or click **Graph View** in the left ribbon) to explore the linked knowledge graph.
 
-### Source Literature & Open Access Notice
+### Source Literature, CC BY 4.0 Attribution & Publisher Links
 
-To respect copyright, **only Open Access papers and public preprints (7/10)** are included in `2.Raw/papers/` and `3.Raw ingested/papers/`. The 3 subscription-published papers are omitted from `2.Raw/` and `3.Raw ingested/`, while their original AI summaries and cross-source wiki notes are retained for structural completeness:
+To strictly respect copyright and licensing terms, `2.Raw/papers/` and `3.Raw ingested/papers/` include **only the 4 articles published under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** (note: files in `3.Raw ingested/papers/` are Markdown format conversions/adaptations of the original CC BY 4.0 PDFs).
 
-| # | Summary Note | Venue / Type | Raw & Full Text Included? |
+For the remaining **6 works** (3 subscription-published works + 3 preprints without an explicit CC redistribution license), the raw files and converted Markdowns are omitted and replaced with direct links to the publisher or official archive page, while their original AI summaries and cross-source wiki notes are retained for structural completeness:
+
+| # | Summary Note | Venue / License | Full Text in Repo / Official Link |
 | --- | --- | --- | --- |
-| 1 | [[4.Wiki/individual summaries/Clark and Chalmers 1995 - The Extended Mind\|Clark & Chalmers 1995]] | Washington University Preprint | Yes (Open Access Preprint) |
-| 2 | [[4.Wiki/individual summaries/Wheeler 2019 - The reappearing tool - transparency, smart technology, and the extended mind\|Wheeler 2019]] | *AI & SOCIETY* | Yes (Open Access) |
-| 3 | [[4.Wiki/individual summaries/Naeem-Hauser-2024-Should We Discourage AI Extension Epistemic Responsibility and AI\|Naeem & Hauser 2024]] | *Philosophy & Technology* | Yes (Open Access) |
-| 4 | [[4.Wiki/individual summaries/Loock 2025 - The Extracted Mind\|Loock 2025]] | *Synthese* | Yes (Open Access) |
-| 5 | [[4.Wiki/individual summaries/Porras 2026 - The Third Space Framework\|Porras 2026 (Third Space)]] | Preprint | Yes (Open Access Preprint) |
-| 6 | [[4.Wiki/individual summaries/Porras 2026 - The Quiet Tide\|Porras 2026 (Quiet Tide)]] | Preprint | Yes (Open Access Preprint) |
-| 7 | [[4.Wiki/individual summaries/Sharadin 2026 - Cognitive enfeeblement by design\|Sharadin 2026]] | *Synthese* (CC BY) | Yes (Open Access CC BY) |
-| 8 | [[4.Wiki/individual summaries/Clowes 2015 - Thinking in the Cloud - The Cognitive Incorporation of Cloud-Based Technology\|Clowes 2015]] | *Philosophy & Technology* | Excluded (Non-OA; summary only) |
-| 9 | [[4.Wiki/individual summaries/Vold and Hernández-Orallo 2021 - AI Extenders and the Ethics of Mental Health\|Vold & Hernández-Orallo 2021]] | Springer *Advances in Neuroethics* | Excluded (Non-OA; summary only) |
-| 10 | [[4.Wiki/individual summaries/Madary 2022 - Engineering the Minds of the Future\|Madary 2022]] | *Axiomathes* | Excluded (Non-OA; summary only) |
+| 1 | [[4.Wiki/individual summaries/Wheeler 2019 - The reappearing tool - transparency, smart technology, and the extended mind\|Wheeler 2019]] | *AI & SOCIETY* — **CC BY 4.0** | Included (`2.Raw/` + `3.Raw ingested/` Markdown conversion) · [DOI](https://doi.org/10.1007/s00146-018-0824-x) |
+| 2 | [[4.Wiki/individual summaries/Naeem-Hauser-2024-Should We Discourage AI Extension Epistemic Responsibility and AI\|Naeem & Hauser 2024]] | *Philosophy & Technology* — **CC BY 4.0** | Included (`2.Raw/` + `3.Raw ingested/` Markdown conversion) |
+| 3 | [[4.Wiki/individual summaries/Loock 2025 - The Extracted Mind\|Loock 2025]] | *Synthese* — **CC BY 4.0** | Included (`2.Raw/` + `3.Raw ingested/` Markdown conversion) |
+| 4 | [[4.Wiki/individual summaries/Sharadin 2026 - Cognitive enfeeblement by design\|Sharadin 2026]] | *Synthese* — **CC BY 4.0** | Included (`2.Raw/` + `3.Raw ingested/` Markdown conversion) |
+| 5 | [[4.Wiki/individual summaries/Clark and Chalmers 1995 - The Extended Mind\|Clark & Chalmers 1995/1998]] | *Analysis* (OUP) / Preprint (no CC license) | Omitted — [Publisher Page (DOI: 10.1093/analys/58.1.7)](https://doi.org/10.1093/analys/58.1.7) |
+| 6 | [[4.Wiki/individual summaries/Porras 2026 - The Third Space Framework\|Porras 2026 (Third Space)]] | PhilPapers Preprint (no CC license) | Omitted — [Official Archive Page (PORTTS-3)](https://philpapers.org/rec/PORTTS-3) |
+| 7 | [[4.Wiki/individual summaries/Porras 2026 - The Quiet Tide\|Porras 2026 (Quiet Tide)]] | PhilPapers Preprint (no CC license) | Omitted — [Official Archive Page (PORTQT-2)](https://philpapers.org/rec/PORTQT-2) |
+| 8 | [[4.Wiki/individual summaries/Clowes 2015 - Thinking in the Cloud - The Cognitive Incorporation of Cloud-Based Technology\|Clowes 2015]] | *Philosophy & Technology* (Springer, Non-OA) | Omitted — [Publisher Page (DOI: 10.1007/s13347-014-0153-z)](https://doi.org/10.1007/s13347-014-0153-z) |
+| 9 | [[4.Wiki/individual summaries/Vold and Hernández-Orallo 2021 - AI Extenders and the Ethics of Mental Health\|Vold & Hernández-Orallo 2021]] | Springer *Advances in Neuroethics* (Non-OA) | Omitted — [Publisher Page (DOI: 10.1007/978-3-030-74188-4_12)](https://doi.org/10.1007/978-3-030-74188-4_12) |
+| 10 | [[4.Wiki/individual summaries/Madary 2022 - Engineering the Minds of the Future\|Madary 2022]] | *Axiomathes* (Springer, Non-OA) | Omitted — [Publisher Page (DOI: 10.1007/s10516-021-09580-5)](https://doi.org/10.1007/s10516-021-09580-5) |
 
 > **Note:** A few author pages (such as Clark, Chalmers, and Wheeler) and summaries mention other notes from the full vault that are intentionally omitted here to keep this prototype focused on `T-10`.
 
@@ -165,7 +167,7 @@ To respect copyright, **only Open Access papers and public preprints (7/10)** ar
 - **主题：** [[4.Wiki/topics/Can AI extend cognition without extracting agency|Can AI extend cognition without extracting agency (`T-10`)]]（AI 能否在不榨取能动性的前提下延展认知？）
 - **本精简仓库包含内容：**
   - **1 个主题页（`T-10`）** + 2D 分层辩证图谱 PNG（`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`）
-  - **7 篇开放获取原始文献**（`2.Raw/papers/`）→ **7 份忠实转换 Markdown**（`3.Raw ingested/papers/`）→ **10 篇结构化单篇摘要**（`4.Wiki/individual summaries/`）
+  - **4 篇 CC BY 4.0 开放获取原始文献**（`2.Raw/papers/`）→ **4 份忠实转换 Markdown**（`3.Raw ingested/papers/`）→ **10 篇结构化单篇摘要**（`4.Wiki/individual summaries/`，其余 6 篇非 CC 许可文献已替换为出版社/官方存档链接）
   - **9 个概念页（`C-NN`）**：含争议概念 [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] 及其 **5 个竞争性精确化定义（`D-71`–`D-75`）**
   - **47 条 `CSOML-S5` 命题与定义页（`P-NN` / `D-NN`）**
   - **6 个跨文献论证页（`ARG-NN`）**（`ARG-62`–`ARG-66`、`ARG-1724`），均含 `inconsistent_literals` 与 `CSOML-S5` 推导
@@ -198,8 +200,10 @@ To respect copyright, **only Open Access papers and public preprints (7/10)** ar
 4. 打开 [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] 可直观查看包含 `inconsistent_literals`、`CSOML-S5` 推导与前提反驳的完整形式论证页。
 5. 按 `Ctrl+G`（或点击左侧工具栏的 **关系图谱 / Graph View** 图标）即可查看知识网络。
 
-### 文献版权与开放获取说明
+### 文献版权、CC BY 4.0 署名与出版社链接说明
 
-为遵守版权规范，本仓库仅在 `2.Raw/papers/` 与 `3.Raw ingested/papers/` 中包含 **7 篇开放获取（Open Access）论文及公开预印本**；其余 **3 篇非开放获取的订阅制文献**（Clowes 2015、Vold & Hernández-Orallo 2021、Madary 2022）的原始 PDF 与全文转换文件已从仓库中排除，仅保留其结构化 AI 摘要与跨文献 Wiki 节点以维持知识图谱的完整性。
+为严格遵守版权与许可条款，本仓库的 `2.Raw/papers/` 与 `3.Raw ingested/papers/` **仅包含 4 篇明确采用 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) 许可发表的开放获取论文**（Wheeler 2019、Naeem & Hauser 2024、Loock 2025、Sharadin 2026；`3.Raw ingested/papers/` 中的文件为对应 CC BY 4.0 原文的 Markdown 格式转换版本）。
+
+其余 **6 篇文献**（3 篇订阅制文献：Clowes 2015、Vold & Hernández-Orallo 2021、Madary 2022；以及 3 篇未附带明确 CC 再分发许可的预印本：Clark & Chalmers 1995/1998、Porras 2026 两篇）的原始文件与 Markdown 全文均已从仓库中移除，并在对应单篇摘要与上方表格中替换为**出版社或官方存档页面链接**，仅保留结构化 AI 摘要与跨文献 Wiki 节点以维持知识图谱完整性。
 
 > **说明：** 部分作者页（如 Clark、Chalmers、Wheeler）及摘要中会提及完整知识库中的其他主题或文献，本精简原型为聚焦 `T-10` 已刻意省略这些外部节点。

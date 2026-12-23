@@ -5,7 +5,8 @@ authors:
 year: '2026'
 type: summary
 publisher: 'Porras, S. (2026, July). The quiet tide: Recursive time, co-evolution, and the temporal shape of human-AI transformation [Preprint].'
-source_pdf: '[[2.Raw/papers/Porras-2026-The Quiet Tide Recursive Time and Human AI Transformation-preprint.docx]]'
+source_url: 'https://philpapers.org/rec/PORTQT-2'
+source_pdf: 'Omitted (not CC-licensed) — see https://philpapers.org/rec/PORTQT-2'
 source_word_count: 3978 (whitespace count of converted abstract through ethical standards, excluding headings, comments, keywords, and references)
 main_summary_word_count: '748'
 summary_ratio: '0.1880'
@@ -27,7 +28,7 @@ related_arguments: []
 related_individual_summaries:
   - '[[4.Wiki/individual summaries/Porras 2026 - The Third Space Framework]]'
 related_others: N/A
-converted_markdown: '[[3.Raw ingested/papers/Porras-2026-The Quiet Tide Recursive Time and Human AI Transformation-preprint]]'
+converted_markdown: 'Omitted (not CC-licensed) — see https://philpapers.org/rec/PORTQT-2'
 related_schools: []
 related_propositions:
 - '[[4.Wiki/propositions/Human–AI relational cognition can outlast coupling in its effects]]'
@@ -35,7 +36,7 @@ schema_version: 4
 ---
 # Porras 2026 - The Quiet Tide
 
-**Raw source:** [[2.Raw/papers/Porras-2026-The Quiet Tide Recursive Time and Human AI Transformation-preprint.docx|DOCX]] · **Converted Markdown:** [[3.Raw ingested/papers/Porras-2026-The Quiet Tide Recursive Time and Human AI Transformation-preprint|Converted Markdown]]
+**Publisher / Official Page:** [PhilPapers — PORTQT-2](https://philpapers.org/rec/PORTQT-2) *(raw file and converted Markdown omitted from this public prototype because the source is not CC-licensed)*
 
 ## Abstract
 
