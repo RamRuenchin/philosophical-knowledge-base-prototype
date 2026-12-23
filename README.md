@@ -3,6 +3,10 @@
 
 [English](#english) | [中文](#中文)
 
+> **Companion Building Skills / 配套知识库构建技能：**
+> Want to build your own Philosophy Knowledge Base with this architecture? Get the full suite of AI agent skills, subagent profiles, v4 templates, and verification scripts (with optional RAG) at **[`RamRuenchin/philosophy-knowledge-base-building`](https://github.com/RamRuenchin/philosophy-knowledge-base-building)**.
+> 想用这套架构搭建自己的哲学知识库？请前往配套仓库获取完整的 AI Agent 技能、子代理配置、v4 模板与校验脚本（支持可选 RAG）：**[`RamRuenchin/philosophy-knowledge-base-building`](https://github.com/RamRuenchin/philosophy-knowledge-base-building)**。
+
 ---
 
 <a id="english"></a>
@@ -11,7 +15,7 @@
 
 ### Overview
 
-This repository is **v2.0** of the **Philosophy Knowledge Base Prototype** — a self-contained, single-topic **mini version (v4 schema)** of an AI-assisted Philosophy Knowledge Base built in Obsidian. Compared to v1.0 (which only included flat wiki folders), v2.0 ships as a complete, ready-to-open Obsidian vault containing the schema specification, all 10 v4 note templates, Open Access raw papers, faithful Markdown conversions, structured summaries, machine-verified `CSOML-S5` formal arguments, and a 2D dialectical web diagram.
+This repository is **v2.0** of the **Philosophy Knowledge Base Prototype** — a self-contained, single-topic **mini version (v4 schema)** of an AI-assisted Philosophy Knowledge Base built in Obsidian. Compared to v1.0 (which only included flat wiki folders), v2.0 ships as a complete, ready-to-open Obsidian vault containing the schema specification, all 10 v4 note templates, Open Access raw papers, faithful Markdown conversions, structured summaries, machine-verified `CSOML-S5` formal arguments, and a 2D dialectical web diagram. To build and update your own vault using this workflow, see the companion skills repository: **[Philosophy Knowledge Base Building Skills](https://github.com/RamRuenchin/philosophy-knowledge-base-building)** (works out of the box with local search; RAG is optional).
 
 ![Dialectical Web for T-10: Can AI extend cognition without extracting agency](4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png)
 
@@ -123,7 +127,7 @@ For the remaining **6 works** (3 subscription-published works + 3 preprints with
 
 ### 简介
 
-本仓库是 **哲学知识库原型（v2.0）** —— 一个基于 Obsidian 构建的 AI 辅助哲学知识库（v4 架构）的单主题完整示例版。相较于仅包含扁平笔记目录的 v1.0，v2.0 作为一个开箱即用的完整 Obsidian 仓库发布，涵盖顶层架构规范、全部 10 个 v4 笔记模板、开放获取（Open Access）原始文献、忠实转换的 Markdown 全文、结构化单篇摘要、经过确定性机器校验的 `CSOML-S5` 形式化论证，以及 2D 分层辩证关系图。
+本仓库是 **哲学知识库原型（v2.0）** —— 一个基于 Obsidian 构建的 AI 辅助哲学知识库（v4 架构）的单主题完整示例版。相较于仅包含扁平笔记目录的 v1.0，v2.0 作为一个开箱即用的完整 Obsidian 仓库发布，涵盖顶层架构规范、全部 10 个 v4 笔记模板、开放获取（Open Access）原始文献、忠实转换的 Markdown 全文、结构化单篇摘要、经过确定性机器校验的 `CSOML-S5` 形式化论证，以及 2D 分层辩证关系图。 如需使用这套工作流自行搭建和更新知识库，请查看配套技能仓库：**[哲学知识库构建技能（philosophy-knowledge-base-building）](https://github.com/RamRuenchin/philosophy-knowledge-base-building)**（默认本地检索即可运行，RAG 为可选项）。
 ![Dialectical Web for T-10: Can AI extend cognition without extracting agency](4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png)
 
 ![Obsidian 关系图谱示例（Graph View）](docs/graph-view-preview.jpg)
