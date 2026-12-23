@@ -30,8 +30,8 @@ A central problem in AI-assisted philosophy wikis is that ordinary prose summari
    - Every top-level step and every `P-NN`/`D-NN` note must be **truth-apt in isolation**: dangling anaphora ("this extender", "the proposed view") are replaced with explicit subjects or bound variables.
 4. **Bijective Surface Realization:**
    Arguments remain readable in English while mapping 1-to-1 to their formal syntax tree: Unicode operators (`∧`, `∨`, `→`, `↔`, `¬`, `□`, `◇`, `∀`, `∃`, `⊥`, `=`) wrap operands unambiguously in parentheses, and temporary assumptions live in indented `Assume:` subproofs with explicit discharge ranges.
-5. **Deterministic Verification (`formal_arg.py`) & Implicit-Premise Transparency:**
-   Every derivation is compiled via `formal_arg.py render` and deterministically verified via `formal_arg.py check` (checking `PL`, `S5`, `Nec`, natural deduction, identity, `RAA`, and second-order rules with side conditions). Any premise required for formal validity that is not stated in the text is explicitly marked `(implicit)`, cleanly separated from `Source:`-cited claims.
+5. **Deterministic Verification (`formal_arg.py`) & Reducing All Disputes to Premises:**
+   Every derivation is compiled via `formal_arg.py render` and deterministically verified via `formal_arg.py check` (checking `PL`, `S5`, `Nec`, natural deduction, identity, `RAA`, and second-order rules with side conditions). Crucially, **even an initially invalid prose argument is transformed into a deductively valid one by explicitly adding the bridging premises required for validity**, marked `(implicit)` and kept strictly separate from `Source:`-cited claims. Because every reconstructed argument is deductively valid, **all philosophical disputes are systematically reduced to disputes about premises** — rejecting a conclusion always pinpoints at least one explicit (or surfaced implicit) premise that must be contested.
 6. **SAT / Hard CNF Boundary:**
    Cross-source `propositions/` (`P-NN`/`D-NN`), `arguments/` (`ARG-NN`, storing a minimal directionless `inconsistent_literals` clause such as `¬(P-298 ∧ P-299 ∧ P-300 ∧ ¬P-301)` in [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]]), and categorical author attitudes (`endorses` / `rejects`) compile into **Hard CNF** for automated consistency checking — while broad research programs (`schools/`), `plausibility`, and `## Other Attitudes` remain outside Hard CNF.
 
@@ -138,8 +138,8 @@ For the remaining **6 works** (3 subscription-published works + 3 preprints with
    - 每条顶层步骤以及每个 `P-NN` / `D-NN` 节点都必须在脱离上下文后**独立承载真值**（禁止残留“该延展器”“上述观点”等悬空回指，必须替换为明确主语或约束变量）。
 4. **双射表层实现（Bijective Surface Realization）：**
    论证既保持人类可读的受控英文，又与形式语法树严格一一对应：使用 Unicode 逻辑算子（`∧`、`∨`、`→`、`↔`、`¬`、`□`、`◇`、`∀`、`∃`、`⊥`、`=`）并对运算对象加圆括号消歧；临时假设置于缩进的 `Assume:` 子证明块中，并在块外显式注明释放（discharge）范围。
-5. **确定性机器校验（`formal_arg.py`）与隐含前提透明化：**
-   每段论证都由 `formal_arg.py render` 编译并经 `formal_arg.py check` 确定性校验（覆盖 `PL`、`S5`、`Nec`、自然演绎、等词、归谬 `RAA` 及二阶量词规则及其边条件）。为使论证形式有效而补入、但原文未明言的前提一律标注 `(implicit)`，与带有精确页码的 `Source:` 文献前提严格区分。
+5. **确定性机器校验（`formal_arg.py`）与“一切争论归结为前提之争”：**
+   每段论证都由 `formal_arg.py render` 编译并经 `formal_arg.py check` 确定性校验（覆盖 `PL`、`S5`、`Nec`、自然演绎、等词、归谬 `RAA` 及二阶量词规则及其边条件）。更重要的是，**即便原文中的论证在形式上原本无效，形式化论证写作也会通过显式补入维持有效性所需的桥接前提，将其转化为演绎有效的论证**（补入的前提一律标注 `(implicit)`，与带有精确页码的 `Source:` 文献前提严格区分）。正因每一条重建后的论证都严格有效，**所有哲学争论最终都会转化为关于前提的争论**——只要拒斥结论，就必然明确指向至少一条需要被质疑的显性或隐含前提。
 6. **SAT / Hard CNF 边界：**
    跨文献的 `propositions/`（`P-NN` / `D-NN`）、`arguments/`（`ARG-NN`，在 YAML 中存储极小无向不可满足文字集 `inconsistent_literals`，如 [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] 中的 `¬(P-298 ∧ P-299 ∧ P-300 ∧ ¬P-301)`）以及作者的断定性立场（`endorses` / `rejects`）均可编译为 **Hard CNF** 以支持自动化一致性检测；而宏观研究纲领（`schools/`）、`plausibility` 与 `## Other Attitudes` 则保留在 Hard CNF 之外。
 
