@@ -15,6 +15,8 @@ This repository is **v2.0** of the **Philosophy Knowledge Base Prototype** — a
 
 ![Dialectical Web for T-10: Can AI extend cognition without extracting agency](4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png)
 
+![Obsidian Graph View of the Philosophy Knowledge Base](docs/graph-view-preview.jpg)
+
 ---
 
 ### Core Design: Formal Argument Writing (`CSOML-S5` + Deterministic Proof Checking)
@@ -122,6 +124,8 @@ For the remaining **6 works** (3 subscription-published works + 3 preprints with
 ### 简介
 
 本仓库是 **哲学知识库原型（v2.0）** —— 一个基于 Obsidian 构建的 AI 辅助哲学知识库（v4 架构）的单主题完整示例版。相较于仅包含扁平笔记目录的 v1.0，v2.0 作为一个开箱即用的完整 Obsidian 仓库发布，涵盖顶层架构规范、全部 10 个 v4 笔记模板、开放获取（Open Access）原始文献、忠实转换的 Markdown 全文、结构化单篇摘要、经过确定性机器校验的 `CSOML-S5` 形式化论证，以及 2D 分层辩证关系图。
+
+![Obsidian 关系图谱示例（Graph View）](docs/graph-view-preview.jpg)
 
 ---
 
