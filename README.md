@@ -1,5 +1,5 @@
-# Philosophy Knowledge Base Prototype (v4 Mini Sample)
-# 哲学知识库原型（v4 精简示例版）
+# Philosophy Knowledge Base Prototype (v2.0 — v4 Formal Architecture)
+# 哲学知识库原型（v2.0 —— v4 形式化架构精简版）
 
 [English](#english) | [中文](#中文)
 
@@ -11,38 +11,75 @@
 
 ### Overview
 
-This repository is **v2.0** of the **Philosophy Knowledge Base Prototype** — a self-contained, single-topic **mini version (v4 schema)** of an AI-assisted Philosophy Knowledge Base built in Obsidian. Compared to v1.0 (which only included flat wiki folders), v2.0 ships as a complete, ready-to-open Obsidian vault including the schema specification, all 10 v4 templates, Open Access raw papers, faithful Markdown conversions, structured summaries, formal `CSOML-S5` / SAT-compatible wiki notes, and a 2D dialectical web diagram.
+This repository is **v2.0** of the **Philosophy Knowledge Base Prototype** — a self-contained, single-topic **mini version (v4 schema)** of an AI-assisted Philosophy Knowledge Base built in Obsidian. Compared to v1.0 (which only included flat wiki folders), v2.0 ships as a complete, ready-to-open Obsidian vault containing the schema specification, all 10 v4 note templates, Open Access raw papers, faithful Markdown conversions, structured summaries, machine-verified `CSOML-S5` formal arguments, and a 2D dialectical web diagram.
 
 ![Dialectical Web for T-10: Can AI extend cognition without extracting agency](4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png)
 
-### Selected Topic
+---
+
+### Core Design: Formal Argument Writing (`CSOML-S5` + Deterministic Proof Checking)
+
+A central problem in AI-assisted philosophy wikis is that ordinary prose summaries silently blur distinctions, smuggle in unstated premises, or treat loosely similar claims across papers as identical. This knowledge base addresses that by making **formal argument reconstruction** a first-class, machine-checked contract across every summary, proposition, and cross-source argument:
+
+1. **Unified Formal System (`CSOML-S5`):**
+   Every standalone proposition (`P-NN` / `D-NN`) and argument (`ARG-NN`) is formulated in **Classical Second-Order Modal Logic with Identity and S5** (`CSOML-S5`). Every displayed formula is closed, substitution is capture-free, moving a quantifier across a modality requires an explicit Barcan / converse-Barcan premise, and instantiating a predicate quantifier with a complex open formula requires explicit comprehension.
+2. **Substitution-Validity Test:**
+   Validity is tested strictly by structure: replace every non-logical clause, name, and predicate with an uninterpreted symbol, and the inference must *still* follow. Whole clauses stay atomic whenever possible; internal quantificational or modal structure is exposed only where the inference requires it.
+3. **Positive Atomic Lexicon & Standalone Proposition Rule:**
+   - Every atom and predicate is assigned **one affirmative, connective-free English clause or template**, reused verbatim across steps. Denial is expressed strictly via `¬(φ)` — never by lexical negation (e.g. "lacks R" cannot silently do the work of `¬(has R)`), and subtle wording shifts require an explicit bridging premise.
+   - Every top-level step and every `P-NN`/`D-NN` note must be **truth-apt in isolation**: dangling anaphora ("this extender", "the proposed view") are replaced with explicit subjects or bound variables.
+4. **Bijective Surface Realization:**
+   Arguments remain readable in English while mapping 1-to-1 to their formal syntax tree: Unicode operators (`∧`, `∨`, `→`, `↔`, `¬`, `□`, `◇`, `∀`, `∃`, `⊥`, `=`) wrap operands unambiguously in parentheses, and temporary assumptions live in indented `Assume:` subproofs with explicit discharge ranges.
+5. **Deterministic Verification (`formal_arg.py`) & Implicit-Premise Transparency:**
+   Every derivation is compiled via `formal_arg.py render` and deterministically verified via `formal_arg.py check` (checking `PL`, `S5`, `Nec`, natural deduction, identity, `RAA`, and second-order rules with side conditions). Any premise required for formal validity that is not stated in the text is explicitly marked `(implicit)`, cleanly separated from `Source:`-cited claims.
+6. **SAT / Hard CNF Boundary:**
+   Cross-source `propositions/` (`P-NN`/`D-NN`), `arguments/` (`ARG-NN`, storing a minimal directionless `inconsistent_literals` clause such as `¬(P-298 ∧ P-299 ∧ P-300 ∧ ¬P-301)` in [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]]), and categorical author attitudes (`endorses` / `rejects`) compile into **Hard CNF** for automated consistency checking — while broad research programs (`schools/`), `plausibility`, and `## Other Attitudes` remain outside Hard CNF.
+
+---
+
+### How the Vault Is Updated: The Staged Multi-Agent Pipeline
+
+In the full knowledge base, new literature enters through a strict, staged update workflow designed to prevent hallucination, terminology drift, and concurrent merge conflicts:
+
+1. **Intake & Deduplication (`1.Inbox/` → `2.Raw/`):**
+   Incoming files are hashed (`sha256`), inspected only via identifying pages/metadata, checked against the canonical Source Registry in `0.Schema/index.md` to catch duplicates, canonically renamed (`Author-Year-Title-Venue.ext`), and routed into `papers/`, `books/`, `collections of paper/`, `classics/`, or `raw encyclopedia and research/`.
+2. **Faithful One-Time Conversion (`2.Raw/` → `3.Raw ingested/`):**
+   Each non-duplicate source is converted once into faithful, page/section-anchored Markdown (`3.Raw ingested/`). Downstream workers never re-OCR or re-parse raw PDFs; every summary preserves dual provenance links (`source_pdf` and `converted_markdown`).
+3. **Draft in Isolation (`4.Wiki/individual summaries/`):**
+   A dedicated source worker summarizes each work **in complete isolation**, reading *only* the assigned converted source. This prevents existing vault terminology from distorting the author's actual claims. Every argument in `## Arguments` is compiled and verified with `formal_arg.py` before the worker ever looks at `4.Wiki/`.
+4. **Semantic Alignment & Candidate Drafting (`4.Wiki/`):**
+   Only *after* the isolated summary passes validation does the worker search `4.Wiki/` via semantic/keyword RAG (`philosophy-rag`). Formal entries are aligned **only when truth conditions are identical and theoretical terms are compatible**; author-specific strength, scope, or terminology is preserved as single-source material or as a distinct sharpening definition (`D-NN`). Cross-source proposals (bridging ≥ 2 sources or completing a sharpening partition) are written to isolated candidate bundles and checked with `formal_arg.py check`.
+5. **Sequential FIFO Wiki Merge & Final Reconciliation:**
+   While source workers run in parallel, **only one sequential merger** edits live cross-source pages in `4.Wiki/` (applying validated candidate bundles in FIFO order), preventing ID collisions and graph drift. Finally, a reconciliation pass links `## Relevant Literature` across summaries, runs whole-vault structural validation (`kb_engine.py --v4-only`) and `formal_arg.py check`, updates `0.Schema/index.md` and `5.Maintanence/log/`, and refreshes semantic search embeddings.
+
+---
+
+### Selected Sample Topic (`T-10`)
 
 - **Topic:** [[4.Wiki/topics/Can AI extend cognition without extracting agency|Can AI extend cognition without extracting agency (`T-10`)]]
-- **Why this topic:** It is compact, timely, mostly Open Access (**7 of 10 sources**), and exercises **every v4 entity type** in one connected graph:
-  - **1 Topic (`T-10`)** pairing a 2D hybrid layered dialectical web PNG (`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`) with research questions, round-by-round dialectical mapping, and camp breakdowns
+- **What's inside this mini vault:**
+  - **1 Topic (`T-10`)** + 2D hybrid layered dialectical web PNG (`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`)
   - **7 Open-Access Raw Sources** (`2.Raw/papers/`) → **7 Converted Markdowns** (`3.Raw ingested/papers/`) → **10 Individual Summaries** (`4.Wiki/individual summaries/`)
-  - **9 Concepts (`C-NN`)**, including the contested concept [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] anchored to **5 competing sharpening definitions (`D-71`–`D-75`)**
-  - **47 Propositions & Definitions (`P-NN` / `D-NN`)** formalized as single `CSOML-S5` sentences with umbrella propositions and symmetric `incompatible_with` relations
-  - **6 Arguments (`ARG-NN`)** pairing minimal directionless `inconsistent_literals` (for SAT / Hard CNF consistency checking) with `CSOML-S5` derivations
-  - **4 Schools (`S-NN`)** (`S-31`–`S-34`), kept outside Hard CNF as broad research programs
-  - **12 Authors (`A-NN`)** with categorical synchronic attitudes (`endorses`, `rejects`, `invokes_arguments`) in YAML and non-categorical attitudes under `## Other Attitudes`
+  - **9 Concepts (`C-NN`)**, including contested concept [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] with **5 competing sharpening definitions (`D-71`–`D-75`)**
+  - **47 Propositions & Definitions (`P-NN` / `D-NN`)** in `CSOML-S5`
+  - **6 Cross-Source Arguments (`ARG-NN`)** (`ARG-62`–`ARG-66`, `ARG-1724`) with `inconsistent_literals` + `CSOML-S5` proofs
+  - **4 Schools (`S-NN`)** (`S-31`–`S-34`) & **12 Authors (`A-NN`)**
+  - **Full Schema & Templates:** [[0.Schema/LLM Wiki Schema|LLM Wiki Schema]], [[0.Schema/Journal Lists|Journal Lists]], scoped [[0.Schema/index|Wiki Index]], and all 10 v4 templates in `0.Schema/_templates/`
 
-### Architecture & Pipeline (`0.Schema` → `4.Wiki`)
-
-See [[0.Schema/LLM Wiki Schema|LLM Wiki Schema]] and [[0.Schema/index|Wiki Index]] for the complete specification.
+### Folder Map
 
 | Folder | Role |
 | --- | --- |
-| `0.Schema/` | Stable vault specification (`LLM Wiki Schema.md`), `Journal Lists.md`, scoped `index.md`, and all 10 v4 note templates (`_templates/`). |
+| `0.Schema/` | Stable vault schema (`LLM Wiki Schema.md`), `Journal Lists.md`, scoped `index.md`, and all 10 v4 note templates (`_templates/`). |
 | `1.Inbox/` | Staging area for newly added raw literature before intake (empty placeholder). |
 | `2.Raw/papers/` | Original Open Access PDF/DOCX source papers. |
 | `3.Raw ingested/papers/` | Faithful Markdown conversions of the Open Access papers with page/section locators. |
-| `4.Wiki/individual summaries/` | Structured 7-H2 AI summaries linking both raw and converted files; permanent home for single-source claims, linking out to cross-source wiki entities. |
-| `4.Wiki/concepts/` | Non-truth-apt terms and predicates (`C-NN`); contested concepts anchor `D-NN` sharpening partitions. |
-| `4.Wiki/propositions/` | Truth-apt claims (`P-NN`) and definitions (`D-NN`), each formalized in `CSOML-S5`. |
-| `4.Wiki/arguments/` | Cross-source substantive arguments (`ARG-NN`) with `inconsistent_literals` + `CSOML-S5` reconstruction. |
-| `4.Wiki/schools/` | Philosophical research programs and camps (`S-NN`). |
-| `4.Wiki/authors/` | Author provenance and categorical attitudes (`A-NN`). |
+| `4.Wiki/individual summaries/` | Structured 7-H2 summaries linking raw & converted files; home for single-source claims and `CSOML-S5` reconstructions. |
+| `4.Wiki/concepts/` | Non-truth-apt terms/predicates (`C-NN`); contested concepts anchor `D-NN` sharpening partitions. |
+| `4.Wiki/propositions/` | Truth-apt claims (`P-NN`) and definitions (`D-NN`), each one closed `CSOML-S5` sentence. |
+| `4.Wiki/arguments/` | Cross-source arguments (`ARG-NN`) pairing `inconsistent_literals` with `CSOML-S5` derivations. |
+| `4.Wiki/schools/` | Philosophical research programs and camps (`S-NN`, outside Hard CNF). |
+| `4.Wiki/authors/` | Author provenance and categorical synchronic attitudes (`A-NN`). |
 | `4.Wiki/topics/` | Erotetic problem spaces (`T-NN`) with 2D dialectical web diagrams and round-by-round dialectical maps. |
 | `5.Maintanence/` | Dynamic logs and review/intake trackers (empty structure included for reference). |
 | `6.Outputs/` | Downstream deliverables such as short answers, research reports, debates, and dialectical findings (empty structure included for reference). |
@@ -50,15 +87,16 @@ See [[0.Schema/LLM Wiki Schema|LLM Wiki Schema]] and [[0.Schema/index|Wiki Index
 ### How to Explore in Obsidian
 
 1. Clone or download this repository.
-2. In **Obsidian**, choose **Open folder as vault** and select this folder.
+2. Open **Obsidian** → **Open folder as vault** → select this folder.
 3. Start at [[4.Wiki/topics/Can AI extend cognition without extracting agency|T-10: Can AI extend cognition without extracting agency]] or [[0.Schema/index|Wiki Index]].
-4. Press `Ctrl+G` (or click **Graph View** in the left ribbon) to inspect the linked concept/proposition/argument/school/author graph.
+4. Inspect [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] to see a complete `CSOML-S5` formal argument with `inconsistent_literals` and premise-rejection replies.
+5. Press `Ctrl+G` (or click **Graph View** in the left ribbon) to explore the linked knowledge graph.
 
 ### Source Literature & Open Access Notice
 
 To respect copyright, **only Open Access papers and public preprints (7/10)** are included in `2.Raw/papers/` and `3.Raw ingested/papers/`. The 3 subscription-published papers are omitted from `2.Raw/` and `3.Raw ingested/`, while their original AI summaries and cross-source wiki notes are retained for structural completeness:
 
-| # | Summary Note | Venue / Type | Included Raw & Full Text? |
+| # | Summary Note | Venue / Type | Raw & Full Text Included? |
 | --- | --- | --- | --- |
 | 1 | [[4.Wiki/individual summaries/Clark and Chalmers 1995 - The Extended Mind\|Clark & Chalmers 1995]] | Washington University Preprint | Yes (Open Access Preprint) |
 | 2 | [[4.Wiki/individual summaries/Wheeler 2019 - The reappearing tool - transparency, smart technology, and the extended mind\|Wheeler 2019]] | *AI & SOCIETY* | Yes (Open Access) |
@@ -81,23 +119,60 @@ To respect copyright, **only Open Access papers and public preprints (7/10)** ar
 
 ### 简介
 
-本仓库是 **哲学知识库原型（v2.0）** —— 一个基于 Obsidian 构建的 AI 辅助哲学知识库（v4 架构）的单主题完整示例版。相较于仅包含扁平笔记目录的 v1.0，v2.0 作为一个开箱即用的完整 Obsidian 仓库发布，涵盖顶层架构规范、全部 10 个 v4 笔记模板、开放获取（Open Access）原始文献、忠实转换的 Markdown 全文、结构化单篇摘要、`CSOML-S5` / SAT 兼容的形式化 Wiki 节点以及 2D 分层辩证关系图。
+本仓库是 **哲学知识库原型（v2.0）** —— 一个基于 Obsidian 构建的 AI 辅助哲学知识库（v4 架构）的单主题完整示例版。相较于仅包含扁平笔记目录的 v1.0，v2.0 作为一个开箱即用的完整 Obsidian 仓库发布，涵盖顶层架构规范、全部 10 个 v4 笔记模板、开放获取（Open Access）原始文献、忠实转换的 Markdown 全文、结构化单篇摘要、经过确定性机器校验的 `CSOML-S5` 形式化论证，以及 2D 分层辩证关系图。
 
-### 精选示例主题
+---
+
+### 核心设计：形式化论证重建（`CSOML-S5` 与确定性证明校验）
+
+用 AI 整理哲学文献时，最常见的问题是自然语言摘要容易悄然偷换概念、省略隐含前提，或者把不同论文中貌合神离的命题混为一谈。本知识库通过将 **形式化论证写作（Formal Argument Writing）** 设为贯穿单篇摘要、命题页与跨文献论证页的强制契约来解决这一问题：
+
+1. **统一形式逻辑系统（`CSOML-S5`）：**
+   所有独立命题（`P-NN` / `D-NN`）与论证（`ARG-NN`）均采用 **带等词与 S5 模态的经典二阶模态逻辑（`CSOML-S5`）** 重建。所有公式必须闭合、替换无捕获；量词跨越模态算子必须显式声明 Barcan / converse-Barcan 前提；以复合开公式实例化谓词量词时必须显式给出概括公理（Comprehension）。
+2. **代入有效性检验（Substitution-Validity Test）：**
+   将论证中所有非逻辑子句、个体常项与谓词全部替换为无解释符号后，推理在形式上仍必须严格有效。尽量将完整子句保持为原子，仅在推理有效性必需时才展开内部量词或模态结构。
+3. **肯定原子词表与独立命题规则：**
+   - 每个原子与谓词只分配**唯一一句肯定的、不含逻辑联结词的英文子句或模板**并逐字复用；否定只能用 `¬(φ)` 表达，禁止用词汇否定（如用“缺乏 R”暗中充当 `¬(具有 R)`）；任何措辞强度的微妙变化都必须通过显式桥接前提说明。
+   - 每条顶层步骤以及每个 `P-NN` / `D-NN` 节点都必须在脱离上下文后**独立承载真值**（禁止残留“该延展器”“上述观点”等悬空回指，必须替换为明确主语或约束变量）。
+4. **双射表层实现（Bijective Surface Realization）：**
+   论证既保持人类可读的受控英文，又与形式语法树严格一一对应：使用 Unicode 逻辑算子（`∧`、`∨`、`→`、`↔`、`¬`、`□`、`◇`、`∀`、`∃`、`⊥`、`=`）并对运算对象加圆括号消歧；临时假设置于缩进的 `Assume:` 子证明块中，并在块外显式注明释放（discharge）范围。
+5. **确定性机器校验（`formal_arg.py`）与隐含前提透明化：**
+   每段论证都由 `formal_arg.py render` 编译并经 `formal_arg.py check` 确定性校验（覆盖 `PL`、`S5`、`Nec`、自然演绎、等词、归谬 `RAA` 及二阶量词规则及其边条件）。为使论证形式有效而补入、但原文未明言的前提一律标注 `(implicit)`，与带有精确页码的 `Source:` 文献前提严格区分。
+6. **SAT / Hard CNF 边界：**
+   跨文献的 `propositions/`（`P-NN` / `D-NN`）、`arguments/`（`ARG-NN`，在 YAML 中存储极小无向不可满足文字集 `inconsistent_literals`，如 [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] 中的 `¬(P-298 ∧ P-299 ∧ P-300 ∧ ¬P-301)`）以及作者的断定性立场（`endorses` / `rejects`）均可编译为 **Hard CNF** 以支持自动化一致性检测；而宏观研究纲领（`schools/`）、`plausibility` 与 `## Other Attitudes` 则保留在 Hard CNF 之外。
+
+---
+
+### 知识库更新机制：分阶段多智能体流水线
+
+在完整知识库中，新文献通过一套严格分阶段的更新流程（`philosophy-update`）进入仓库，以避免幻觉、术语污染和并发写入冲突：
+
+1. **入库与查重（`1.Inbox/` → `2.Raw/`）：**
+   对新文件计算 `sha256` 哈希、仅检查标题页/目录等识别信息，对照 `0.Schema/index.md` 中的权威 Source Registry 查重，按统一格式重命名（`Author-Year-Title-Venue.ext`），并分类归档至 `papers/`、`books/`、`collections of paper/`、`classics/` 或 `raw encyclopedia and research/`。
+2. **一次性忠实转换（`2.Raw/` → `3.Raw ingested/`）：**
+   每份非重复文献只转换一次，生成带页码/章节定位的忠实 Markdown（`3.Raw ingested/`）。下游环节不再重复 OCR 或解析 PDF，每篇摘要同时保留原始文件（`source_pdf`）与转换文本（`converted_markdown`）的双重溯源链接。
+3. **隔离起草（`4.Wiki/individual summaries/`）：**
+   独立的文献工作智能体在**完全隔离**的状态下仅依据当前文献撰写结构化单篇摘要，防止既有知识库术语倒灌并扭曲原作者的立场与限定范围。`## Arguments` 中的每条论证都必须在接触 `4.Wiki/` 之前先通过 `formal_arg.py` 编译与校验。
+4. **语义对齐与候选草稿（`4.Wiki/`）：**
+   只有在隔离摘要通过校验之后，工作智能体才会调用语义/关键词检索（`philosophy-rag`）检索 `4.Wiki/`。形式化条目**仅在真值条件完全一致且理论术语兼容时**才进行对齐；作者特有的强度、作用域与术语则保留为单篇内容或独立的精确化定义（`D-NN`）。跨文献变更（连接 ≥ 2 篇文献或补全定义划分）先写入独立的候选包并经 `formal_arg.py check` 校验。
+5. **串行 FIFO 合并与最终核对：**
+   文献工作智能体可并行处理，但全库始终只有**唯一一个串行合并者（sequential merger）**按 FIFO 顺序将通过校验的候选包合并到 `4.Wiki/`，从源头杜绝 ID 冲突与图谱漂移。最后由协调者执行全局核对：补全摘要间的 `## Relevant Literature` 互链、运行全库结构校验（`kb_engine.py --v4-only`）与 `formal_arg.py check`、同步 `0.Schema/index.md` 与 `5.Maintanence/log/`，并更新语义检索向量索引。
+
+---
+
+### 精选示例主题（`T-10`）
 
 - **主题：** [[4.Wiki/topics/Can AI extend cognition without extracting agency|Can AI extend cognition without extracting agency (`T-10`)]]（AI 能否在不榨取能动性的前提下延展认知？）
-- **选择理由：** 主题前沿、体量紧凑、以开放获取（Open Access）文献为主（**10 篇中有 7 篇为 OA / 公开预印本**），并且在一张连通的知识图中完整覆盖了 **v4 规范的全部核心实体类型**：
-  - **1 个主题页（`T-10`）**：包含 2D 分层辩证关系图 PNG（`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`）、核心问题列表、逐轮辩证推进图谱与阵营划分
-  - **7 篇开放获取原始文献**（`2.Raw/papers/`）→ **7 份逐页/逐节忠实转换的 Markdown**（`3.Raw ingested/papers/`）→ **10 篇结构化单篇摘要**（`4.Wiki/individual summaries/`）
-  - **9 个概念页（`C-NN`）**：包含存在争议的核心概念 [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] 及其 **5 个相互竞争的精确化定义（`D-71`–`D-75`）**
-  - **47 条命题与定义页（`P-NN` / `D-NN`）**：每条均采用单句 `CSOML-S5` 形式化表达，并标注总括命题与对称的 `incompatible_with` 互斥关系
-  - **6 个跨文献论证页（`ARG-NN`）**：将极小无向不可满足文字集（`inconsistent_literals`，用于 SAT / Hard CNF 一致性检验）与 `CSOML-S5` 推导结合
-  - **4 个学派/阵营页（`S-NN`）**（`S-31`–`S-34`）：作为宏观研究纲领独立于 Hard CNF 之外
-  - **12 个作者页（`A-NN`）**：在 YAML 中记录明确的共时立场（`endorses`、`rejects`、`invokes_arguments`），在正文 `## Other Attitudes` 中记录非断定性态度
+- **本精简仓库包含内容：**
+  - **1 个主题页（`T-10`）** + 2D 分层辩证图谱 PNG（`4.Wiki/topics/_media/T-10-wiki_merger_515-2026-12-03.png`）
+  - **7 篇开放获取原始文献**（`2.Raw/papers/`）→ **7 份忠实转换 Markdown**（`3.Raw ingested/papers/`）→ **10 篇结构化单篇摘要**（`4.Wiki/individual summaries/`）
+  - **9 个概念页（`C-NN`）**：含争议概念 [[4.Wiki/concepts/Agency-preserving cognitive extension|Agency-preserving cognitive extension (`C-60`)]] 及其 **5 个竞争性精确化定义（`D-71`–`D-75`）**
+  - **47 条 `CSOML-S5` 命题与定义页（`P-NN` / `D-NN`）**
+  - **6 个跨文献论证页（`ARG-NN`）**（`ARG-62`–`ARG-66`、`ARG-1724`），均含 `inconsistent_literals` 与 `CSOML-S5` 推导
+  - **4 个学派页（`S-NN`）**（`S-31`–`S-34`）与 **12 个作者页（`A-NN`）**
+  - **完整规范与模板：** [[0.Schema/LLM Wiki Schema|LLM Wiki Schema]]、[[0.Schema/Journal Lists|Journal Lists]]、本示例专用 [[0.Schema/index|Wiki Index]] 及 `0.Schema/_templates/` 下的全部 10 个 v4 模板
 
-### 知识库架构与流水线（`0.Schema` → `4.Wiki`）
-
-完整规范请参阅 [[0.Schema/LLM Wiki Schema|LLM Wiki Schema]] 与 [[0.Schema/index|Wiki Index]]。
+### 目录结构
 
 | 目录 | 作用 |
 | --- | --- |
@@ -105,12 +180,12 @@ To respect copyright, **only Open Access papers and public preprints (7/10)** ar
 | `1.Inbox/` | 新文献进入前的暂存区（本示例为空占位目录）。 |
 | `2.Raw/papers/` | 开放获取的原始 PDF / DOCX 文献。 |
 | `3.Raw ingested/papers/` | 由原始文献忠实转换而成的 Markdown 全文（保留页码/章节定位）。 |
-| `4.Wiki/individual summaries/` | 固定 7 个二级标题的结构化单篇 AI 摘要，双向链接原始文献与转换文本；存放仅见于单篇文献的观点，并链接至跨文献 Wiki 节点。 |
+| `4.Wiki/individual summaries/` | 固定 7 个二级标题的结构化单篇摘要，双向链接原始文献与转换文本，并包含单篇 `CSOML-S5` 论证重建。 |
 | `4.Wiki/concepts/` | 非真值承载的概念与谓词（`C-NN`）；争议概念锚定多个 `D-NN` 精确化定义。 |
-| `4.Wiki/propositions/` | 具有真值的命题（`P-NN`）与定义（`D-NN`），使用 `CSOML-S5` 形式化。 |
-| `4.Wiki/arguments/` | 跨文献实质论证（`ARG-NN`），包含 `inconsistent_literals` 与 `CSOML-S5` 形式重建。 |
-| `4.Wiki/schools/` | 哲学研究纲领与阵营（`S-NN`）。 |
-| `4.Wiki/authors/` | 作者档案与断定性立场（`A-NN`）。 |
+| `4.Wiki/propositions/` | 具有真值的命题（`P-NN`）与定义（`D-NN`），每条均为闭合 `CSOML-S5` 语句。 |
+| `4.Wiki/arguments/` | 跨文献实质论证（`ARG-NN`），结合 `inconsistent_literals` 与 `CSOML-S5` 形式推导。 |
+| `4.Wiki/schools/` | 哲学研究纲领与阵营（`S-NN`，位于 Hard CNF 之外）。 |
+| `4.Wiki/authors/` | 作者档案与共时断定性立场（`A-NN`）。 |
 | `4.Wiki/topics/` | 问题驱动的辩证空间（`T-NN`），结合 2D 辩证图谱与分轮次综述。 |
 | `5.Maintanence/` | 动态维护日志与文献需求记录（本示例保留空目录结构以作参考）。 |
 | `6.Outputs/` | 下游产出物目录，如简短问答、研究报告、辩论报告与辩证发现（本示例保留空目录结构以作参考）。 |
@@ -118,9 +193,10 @@ To respect copyright, **only Open Access papers and public preprints (7/10)** ar
 ### 如何在 Obsidian 中浏览
 
 1. 克隆或下载本仓库到本地。
-2. 打开 **Obsidian**，选择 **打开本地仓库（Open folder as vault）** 并选中本文件夹。
+2. 打开 **Obsidian** → 选择 **打开本地仓库（Open folder as vault）** → 选中本文件夹。
 3. 建议从 [[4.Wiki/topics/Can AI extend cognition without extracting agency|T-10: Can AI extend cognition without extracting agency]] 或 [[0.Schema/index|Wiki Index]] 开始浏览。
-4. 按 `Ctrl+G`（或点击左侧工具栏的 **关系图谱 / Graph View** 图标）即可直观查看概念、命题、论证、学派与作者之间的连接网络。
+4. 打开 [[4.Wiki/arguments/Personal disintegration argument for extracted cognition|ARG-62]] 可直观查看包含 `inconsistent_literals`、`CSOML-S5` 推导与前提反驳的完整形式论证页。
+5. 按 `Ctrl+G`（或点击左侧工具栏的 **关系图谱 / Graph View** 图标）即可查看知识网络。
 
 ### 文献版权与开放获取说明
 
